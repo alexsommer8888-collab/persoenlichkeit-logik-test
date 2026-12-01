@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persönlichkeits- (B5T® → BIP-6F-AM) &amp; Kognitiver Logiktest</title>
+  <link rel="stylesheet" href="styles.css?v=20261128" />
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">B5T® → BIP-6F-AM &amp; Kognitiver Logiktest</h1>
+        <p class="brand-sub">Selbsteinschätzung, BIP-6F-AM Übersetzungsprofil &amp; PDF-Export für Schüler</p>
+      </div>
+      <nav class="nav-stepper" aria-label="Testnavigation">
+        <button type="button" class="nav-btn active" data-view="start">1. Start &amp; Profil</button>
+        <button type="button" class="nav-btn" data-view="b5t">2. B5T® Test (72)</button>
+        <button type="button" class="nav-btn" data-view="iq">3. Logiktest (20)</button>
+        <button type="button" class="nav-btn" data-view="report">4. Auswertung &amp; PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ANSICHT 1: START & PROFIL -->
+    <section id="view-start" class="view active">
+      <div class="card">
+        <h2>Schülerprofil &amp; Testübersicht</h2>
+        <p class="muted">
+          Diese Web-App kombiniert den wissenschaftlich dokumentierten <strong>B5T® Big-Five-Persönlichkeitstest</strong>
+          (Dr. Lars Satow, Version 2020) mit einem <strong>20-teiligen kognitiven Logik- &amp; Intelligenztest</strong>.
+          Die Auswertung orientiert sich am Feedback-Bericht der Universität Leipzig und übersetzt die B5T®-Dimensionen
+          zusätzlich auf die <strong>6 Faktoren des BIP-6F-AM</strong> (Sten 1–10 &amp; T-Werte), damit das exportierte PDF später direkt mit einem BIP-6F-AM Anforderungsprofil verglichen werden kann.
+        </p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="meta-name">Vor- und Nachname (oder Kürzel)</label>
+            <input type="text" id="meta-name" placeholder="z. B. Alex Muster" />
+          </div>
+          <div class="form-group">
+            <label for="meta-class">Klasse / Kurs / Berufsfeld</label>
+            <input type="text" id="meta-class" placeholder="z. B. Jgst. 12 / Q2" />
+          </div>
+          <div class="form-group">
+            <label for="meta-date">Testdatum</label>
+            <input type="date" id="meta-date" />
+          </div>
+          <div class="form-group">
+            <label for="meta-norm">B5T® Normstichprobe (Satow 2020, N = 21.048)</label>
+            <select id="meta-norm">
+              <option value="all">Gesamtnorm (N = 21.048, empfohlen)</option>
+              <option value="female">Geschlechtsnorm Weiblich (n = 13.123)</option>
+              <option value="male">Geschlechtsnorm Männlich (n = 7.925)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <strong>Datenschutz &amp; Speicherung:</strong> Alle Eingaben werden ausschließlich für die aktuelle Browser-Sitzung (<code>sessionStorage</code>) lokal gespeichert und beim Schließen des Tabs automatisch zurückgesetzt. Zum dauerhaften Sichern können Sie jederzeit einen JSON-Zwischenstand exportieren. Es werden keine Daten an einen Server übertragen.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Teil A: B5T® Persönlichkeitstest</h3>
+          <p class="muted">72 Aussagen (Big Five + 3 Grundmotive + 4 Ehrlichkeit-Items + Plausibilitätscheck). Bearbeitungszeit ca. 8–12 Min., ohne Zeitlimit.</p>
+          <div class="progress-wrap"><div id="start-b5t-bar" class="progress-fill" style="width: 0%"></div></div>
+          <p id="start-b5t-status" class="muted">0 von 72 Aussagen beantwortet</p>
+          <button type="button" class="btn btn-primary" id="btn-go-b5t">Zum B5T® starten / fortsetzen</button>
+        </div>
+
+        <div class="card">
+          <h3>Teil B: Kognitiver Logik- &amp; Intelligenztest</h3>
+          <p class="muted">20 Aufgaben in 4 Bereichen (Zahlen-/Buchstabenreihen, grafische Reihen, Doppel-Analogien, Muster- &amp; Raumlogik inkl. Würfel).</p>
+          <div class="progress-wrap"><div id="start-iq-bar" class="progress-fill" style="width: 0%"></div></div>
+          <p id="start-iq-status" class="muted">0 von 20 Aufgaben bearbeitet</p>
+          <button type="button" class="btn btn-primary" id="btn-go-iq">Zum Logiktest starten / fortsetzen</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Werkzeuge &amp; Datensicherung</h3>
+        <p class="muted" style="margin-top: 0;">
+          Alle Fragebögen starten leer und müssen selbstständig ausgefüllt werden, um die persönliche Auswertung freizuschalten. Unter <strong>4. Auswertung &amp; PDF</strong> finden Sie vorab ein fiktives Praxisbeispiel sowie eine Erklärung zu Abweichungen vom Zielkorridor.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" id="btn-go-report">Zur Auswertung &amp; Zielkorridor-Erklärung</button>
+          <button type="button" class="btn btn-secondary" id="btn-export-json">Zwischenstand als JSON speichern</button>
+          <label class="btn btn-secondary" for="input-import-json" style="margin: 0;">JSON laden</label>
+          <input type="file" id="input-import-json" accept="application/json" style="display: none;" />
+          <button type="button" class="btn btn-secondary" id="btn-reset-all">Alle Eingaben zurücksetzen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANSICHT 2: B5T TEST -->
+    <section id="view-b5t" class="view">
+      <div class="card">
+        <div class="iq-topbar">
+          <div>
+            <h2>B5T® Big-Five-Persönlichkeitstest (Dr. Lars Satow, 2020)</h2>
+            <p class="muted" style="margin: 0;">Inwieweit treffen die folgenden Aussagen auf Sie zu? Antworten Sie möglichst offen und ehrlich.</p>
+          </div>
+          <span class="badge badge-info" id="b5t-progress-badge">0 / 72</span>
+        </div>
+
+        <div class="progress-wrap"><div id="b5t-progress-bar" class="progress-fill" style="width: 0%"></div></div>
+
+        <div class="btn-row" id="b5t-block-tabs" style="margin: 12px 0;"></div>
+
+        <div id="b5t-validation-msg" class="notice-box notice-warn" style="display: none;"></div>
+
+        <table class="likert-table">
+          <thead>
+            <tr>
+              <th>Aussage</th>
+              <th>1<br />trifft gar nicht zu</th>
+              <th>2<br />trifft eher nicht zu</th>
+              <th>3<br />trifft eher zu</th>
+              <th>4<br />trifft genau zu</th>
+            </tr>
+          </thead>
+          <tbody id="b5t-tbody"></tbody>
+        </table>
+
+        <div class="btn-row" style="justify-content: space-between; margin-top: 16px;">
+          <button type="button" class="btn btn-secondary" id="btn-b5t-prev">← Vorheriger Block</button>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-b5t-next">Nächster Block →</button>
+            <button type="button" class="btn btn-outline" id="btn-b5t-finish">Weiter zum Logiktest / Auswertung</button>
+          </div>
+        </div>
+
+        <p class="muted" style="font-size: 0.78rem; margin-top: 14px;">
+          Quelle: Satow, L. (2020). <em>B5T® Big-Five-Persönlichkeitstest: Test- und Skalendokumentation</em>.
+          <a href="https://www.drsatow.de/tests/persoenlichkeitstest/" target="_blank" rel="noopener">www.drsatow.de</a> ·
+          Lizenz: CC BY-NC-ND 4.0 (nichtkommerzielle Forschungs- und Unterrichtszwecke).
+        </p>
+      </div>
+    </section>
+
+    <!-- ANSICHT 3: LOGIK- & INTELLIGENZTEST -->
+    <section id="view-iq" class="view">
+      <div class="card">
+        <div class="iq-topbar">
+          <div>
+            <h2>Kognitiver Logik- &amp; Intelligenztest (20 Aufgaben)</h2>
+            <p class="muted" style="margin: 0;">4 Aufgabenbereiche nach klassischem Matrizen- und Reihentest-Prinzip.</p>
+          </div>
+          <div class="btn-row">
+            <span class="timer-pill" id="iq-timer-display">Zeit: 00:00</span>
+            <span class="badge badge-info" id="iq-progress-badge">0 / 20</span>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <strong>Hinweis zur Einordnung:</strong> Die Aufgaben sind wissenschaftlichen Matrizentests und den bekannten Mensa-Übungsbeispielen nachempfunden, stellen jedoch <strong>keinen normierten klinischen IQ-Test</strong> dar. Sie liefern einen orientierenden Indikator für schlussfolgerndes Denken und dienen der Vorbereitung.
+        </div>
+
+        <div id="iq-items-container"></div>
+
+        <div class="btn-row" style="justify-content: space-between; margin-top: 18px;">
+          <button type="button" class="btn btn-secondary" id="btn-iq-back">← Zurück zum B5T®</button>
+          <button type="button" class="btn btn-primary" id="btn-iq-finish">Logiktest abschließen &amp; zur Auswertung →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANSICHT 4: AUSWERTUNG & PDF-EXPORT -->
+    <section id="view-report" class="view">
+      <div class="card no-print">
+        <div class="report-toolbar">
+          <div>
+            <h2 style="margin-bottom: 4px;">Auswertung &amp; PDF-Export</h2>
+            <p class="muted" style="margin: 0;">Darstellung im Stil des Universität-Leipzig-Feedbackberichts inkl. BIP-6F-AM Vergleichsprofil.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-print-pdf">Als PDF exportieren / Drucken</button>
+            <button type="button" class="btn btn-secondary" id="btn-back-to-start">Zurück zu Start</button>
+          </div>
+        </div>
+
+        <div class="notice-box" style="margin-top: 12px;">
+          <strong>PDF-Hinweis für Schüler:</strong> Wählen Sie im Druckdialog als Ziel <em>„Als PDF speichern“</em> und aktivieren Sie die Option <strong>„Hintergrundgrafiken“</strong>, damit alle blauen Normbänder im Diagramm sichtbar bleiben.
+        </div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="form-group">
+            <label for="bip-preset-select">BIP-6F-AM Vergleichs-Sollprofil (für Seite 2)</label>
+            <select id="bip-preset-select"></select>
+          </div>
+          <div class="form-group" style="justify-content: center; gap: 8px;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="chk-print-solutions" checked />
+              Lösungsübersicht des Logiktests im PDF mitdrucken
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="chk-print-example" />
+              Praxisbeispiel &amp; Zielkorridor-Erklärung im PDF mitdrucken
+            </label>
+          </div>
+        </div>
+
+        <div id="bip-custom-soll-wrap" style="display: none; margin-top: 6px;">
+          <p class="muted" style="margin: 0 0 6px;">Soll-Werte (Sten 1–10) für den BIP-6F-AM Vergleich individuell anpassen:</p>
+          <div class="soll-editor-grid" id="bip-custom-soll-grid"></div>
+        </div>
+      </div>
+
+      <div id="report-content"></div>
+    </section>
+  </main>
+
+  <script src="js/b5t-data.js?v=20261128"></script>
+  <script src="js/iq-data.js?v=20261128"></script>
+  <script src="js/scoring.js?v=20261128"></script>
+  <script src="js/charts.js?v=20261128"></script>
+  <script src="js/app.js?v=20261128"></script>
+</body>
+</html>
